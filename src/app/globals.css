@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-sans text-[#1a1a1a] antialiased;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-forest-deep px-6 py-3 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-forest-mid hover:shadow-card-hover;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-full border border-forest-deep bg-transparent px-6 py-3 text-sm font-medium text-forest-deep transition-all duration-200 hover:-translate-y-0.5 hover:bg-forest-deep/5;
+  }
+
+  .card {
+    @apply rounded-xl border border-forest-deep/10 bg-cream-dark/50;
+  }
+
+  .section-divider {
+    @apply mx-auto my-0 block h-6 w-24 text-leaf opacity-60;
+  }
+}
+
+@keyframes scroll-gallery {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.gallery-track {
+  animation: scroll-gallery 40s linear infinite;
+}
+
+.gallery-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes float-leaf {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-20px) rotate(15deg);
+    opacity: 0.6;
+  }
+}
+
+.leaf-particle {
+  animation: float-leaf 6s ease-in-out infinite;
+}
